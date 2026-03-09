@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modifier: {{ post.titre }}</title>
+</head>
+<body>
+    <h1>Modifier l’article</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="/post/{{ post.id }}/">Retour</a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard IoT</title>
+</head>
+<body>
+
+    <h1>Dashboard IoT</h1>
+
+    <p>Total Devices : {{ devices_count }}</p>
+    <p>Total Mesures : {{ telemetry_count }}</p>
+
+    <hr>
+
+    <h2>5 dernières mesures</h2>
+
+    <ul>
+        {% for t in latest_data %}
+            <li>
+                Device: {{ t.device.serial_number }} |
+                Flow: {{ t.flow_l_min }} |
+                Volume: {{ t.volume_l }} |
+                Temp: {{ t.temperature_c }} |
+                Humidity: {{ t.humidity_pct }} |
+                Date: {{ t.ts }}
+            </li>
+        {% empty %}
+            <li>Aucune donnée disponible</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

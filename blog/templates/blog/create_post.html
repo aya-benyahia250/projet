@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Créer un article</title>
+</head>
+<body>
+    <h1>Créer un article</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Créer</button>
+    </form>
+
+    <a href="/">Retour</a>
+</body>
+</html>
